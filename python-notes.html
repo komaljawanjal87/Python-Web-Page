@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Python — Complete Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0e1117;
+  --surface:#151920;
+  --surface2:#1c2230;
+  --border:#252d3d;
+  --accent:#4ade80;
+  --accent2:#f59e0b;
+  --accent3:#60a5fa;
+  --red:#f87171;
+  --text:#d4dbe8;
+  --muted:#5a6580;
+  --keyword:#c084fc;
+  --func:#60a5fa;
+  --string:#86efac;
+  --number:#fbbf24;
+  --comment:#4a5568;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.7;
+  min-height:100vh;
+}
+
+/* ── Layout ── */
+.layout{display:flex;min-height:100vh}
+
+/* ── Sidebar ── */
+.sidebar{
+  width:260px;
+  flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  padding:0 0 40px;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border)}
+
+.sidebar-header{
+  padding:24px 20px 16px;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;
+  background:var(--surface);
+  z-index:10;
+}
+.sidebar-title{
+  font-family:var(--mono);
+  font-size:13px;font-weight:700;
+  color:var(--accent);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.sidebar-sub{font-size:11px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+
+.nav-section-label{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);padding:20px 20px 6px;font-family:var(--mono);
+}
+
+.nav-item{
+  display:block;
+  padding:7px 20px;
+  font-size:13px;
+  color:#8892a4;
+  text-decoration:none;
+  font-family:var(--mono);
+  border-left:2px solid transparent;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.nav-item:hover{color:var(--accent);background:rgba(74,222,128,.05);border-left-color:var(--accent)}
+.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(74,222,128,.07)}
+
+/* ── Main ── */
+.main{flex:1;padding:0;overflow-x:hidden;max-width:900px}
+
+.page-header{
+  padding:48px 56px 40px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(74,222,128,.03),transparent 60%);
+}
+
+.badge{
+  display:inline-block;
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  background:rgba(74,222,128,.12);color:var(--accent);
+  border:1px solid rgba(74,222,128,.25);
+  padding:3px 10px;border-radius:3px;margin-bottom:16px;
+}
+
+.page-title{
+  font-family:var(--mono);
+  font-size:clamp(28px,4vw,42px);
+  font-weight:700;
+  color:#fff;
+  letter-spacing:-.02em;
+  line-height:1.1;
+}
+.page-title span{color:var(--accent)}
+
+.page-desc{margin-top:14px;font-size:15px;color:var(--muted);max-width:560px}
+
+.toc-pills{
+  margin-top:24px;
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.toc-pill{
+  font-family:var(--mono);font-size:11px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:#7a8499;padding:4px 12px;border-radius:20px;
+  text-decoration:none;transition:color .15s,border-color .15s;
+}
+.toc-pill:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ── Sections ── */
+.section{padding:48px 56px;border-bottom:1px solid var(--border)}
+.section:last-child{border-bottom:none}
+
+.section-title{
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;
+}
+.section-heading{
+  font-family:var(--mono);
+  font-size:22px;font-weight:700;
+  color:#fff;margin-bottom:20px;letter-spacing:-.01em;
+}
+
+.prose{font-size:14px;color:#8892a4;line-height:1.8;margin-bottom:20px}
+.prose strong{color:var(--text);font-weight:500}
+.prose code{font-family:var(--mono);font-size:12px;background:var(--surface2);border:1px solid var(--border);padding:1px 6px;border-radius:3px;color:var(--keyword)}
+
+/* ── Code blocks ── */
+.code-block{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  margin:20px 0;
+  font-family:var(--mono);
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;
+  background:rgba(255,255,255,.02);
+  border-bottom:1px solid var(--border);
+}
+.code-lang{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.code-dots{display:flex;gap:6px}
+.code-dots span{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.code-dots span:nth-child(1){background:#f87171}
+.code-dots span:nth-child(2){background:#fbbf24}
+.code-dots span:nth-child(3){background:#34d399}
+pre{padding:20px;overflow-x:auto;font-size:13px;line-height:1.7}
+pre::-webkit-scrollbar{height:4px}
+pre::-webkit-scrollbar-track{background:transparent}
+pre::-webkit-scrollbar-thumb{background:var(--border)}
+
+/* syntax */
+.kw{color:var(--keyword)}
+.fn{color:var(--func)}
+.st{color:var(--string)}
+.nm{color:var(--number)}
+.cm{color:var(--comment);font-style:italic}
+.op{color:var(--accent)}
+.cl{color:var(--accent2)}
+.bi{color:#f87171}
+
+/* ── Info boxes ── */
+.info-box{
+  border-radius:6px;
+  padding:16px 20px;
+  margin:16px 0;
+  font-size:13px;
+  border-left:3px solid;
+}
+.info-box.tip{background:rgba(74,222,128,.06);border-color:var(--accent);color:#7abfb3}
+.info-box.warn{background:rgba(245,158,11,.06);border-color:var(--accent2);color:#b89555}
+.info-box.note{background:rgba(96,165,250,.06);border-color:var(--accent3);color:#7a9ec4}
+.info-box strong{display:block;margin-bottom:4px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ── Tables ── */
+.table-wrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;font-family:var(--mono)}
+thead tr{background:var(--surface2);border-bottom:2px solid var(--border)}
+th{padding:10px 14px;text-align:left;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+td:first-child{color:var(--keyword)}
+
+/* ── Two-col ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}}
+
+.mini-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:6px;padding:16px;
+}
+.mini-card-title{
+  font-family:var(--mono);font-size:11px;color:var(--accent);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;
+}
+
+/* ── Search bar ── */
+.search-wrap{padding:16px 20px;border-bottom:1px solid var(--border)}
+.search-input{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:6px;padding:8px 12px 8px 32px;
+  font-family:var(--mono);font-size:12px;color:var(--text);
+  outline:none;transition:border-color .2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235a6580' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:10px center;
+}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus{border-color:var(--accent)}
+
+/* ── Progress bar ── */
+#progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--accent);width:0%;z-index:999;
+  transition:width .1s;
+}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{max-width:100%}
+  .section,.page-header{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="layout">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">Python Notes</div>
+    <div class="sidebar-sub">// complete reference</div>
+  </div>
+  <div class="search-wrap">
+    <input class="search-input" type="text" placeholder="Search topics…" id="sidebarSearch"/>
+  </div>
+
+  <div class="nav-section-label">Foundations</div>
+  <a class="nav-item" href="#intro">Introduction</a>
+  <a class="nav-item" href="#datatypes">Data Types</a>
+  <a class="nav-item" href="#operators">Operators</a>
+  <a class="nav-item" href="#strings">Strings</a>
+
+  <div class="nav-section-label">Control Flow</div>
+  <a class="nav-item" href="#conditionals">Conditionals</a>
+  <a class="nav-item" href="#loops">Loops</a>
+  <a class="nav-item" href="#functions">Functions</a>
+
+  <div class="nav-section-label">Data Structures</div>
+  <a class="nav-item" href="#lists">Lists</a>
+  <a class="nav-item" href="#tuples">Tuples</a>
+  <a class="nav-item" href="#dicts">Dictionaries</a>
+  <a class="nav-item" href="#sets">Sets</a>
+
+  <div class="nav-section-label">OOP</div>
+  <a class="nav-item" href="#classes">Classes &amp; Objects</a>
+  <a class="nav-item" href="#inheritance">Inheritance</a>
+
+  <div class="nav-section-label">Advanced</div>
+  <a class="nav-item" href="#comprehensions">Comprehensions</a>
+  <a class="nav-item" href="#exceptions">Exception Handling</a>
+  <a class="nav-item" href="#fileio">File I/O</a>
+  <a class="nav-item" href="#modules">Modules &amp; Packages</a>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="badge">Complete Reference</div>
+    <h1 class="page-title">Python<span>.</span>notes<span>()</span></h1>
+    <p class="page-desc">A complete, practical reference to Python 3 — from syntax basics to advanced patterns, OOP, and the standard library.</p>
+    <div class="toc-pills">
+      <a class="toc-pill" href="#intro">Intro</a>
+      <a class="toc-pill" href="#datatypes">Data Types</a>
+      <a class="toc-pill" href="#strings">Strings</a>
+      <a class="toc-pill" href="#loops">Loops</a>
+      <a class="toc-pill" href="#functions">Functions</a>
+      <a class="toc-pill" href="#lists">Lists</a>
+      <a class="toc-pill" href="#dicts">Dicts</a>
+      <a class="toc-pill" href="#classes">OOP</a>
+      <a class="toc-pill" href="#comprehensions">Comprehensions</a>
+      <a class="toc-pill" href="#exceptions">Exceptions</a>
+    </div>
+  </div>
+
+  <!-- 1. Introduction -->
+  <section class="section" id="intro">
+    <div class="section-title">01 — Foundations</div>
+    <h2 class="section-heading">Introduction to Python</h2>
+    <p class="prose">Python is a <strong>high-level, interpreted, dynamically-typed</strong> language. It uses <strong>indentation</strong> (4 spaces) to define code blocks instead of braces. It emphasises readability and simplicity.</p>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Key Characteristics</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Typing</td><td>Dynamic, strong</td></tr>
+            <tr><td>Paradigm</td><td>OOP, functional, procedural</td></tr>
+            <tr><td>Memory</td><td>Garbage collected</td></tr>
+            <tr><td>Version</td><td>Python 3.12+</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Common Use Cases</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Domain</th><th>Libraries</th></tr></thead>
+          <tbody>
+            <tr><td>Web</td><td>Django, FastAPI, Flask</td></tr>
+            <tr><td>Data Science</td><td>Pandas, NumPy</td></tr>
+            <tr><td>ML / AI</td><td>PyTorch, Scikit-learn</td></tr>
+            <tr><td>Automation</td><td>Selenium, Playwright</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Hello World &amp; Basics</div></div>
+      <pre><span class="cm"># Comments start with #</span>
+<span class="fn">print</span>(<span class="st">"Hello, World!"</span>)
+
+<span class="cm"># Variables — no declaration needed</span>
+name  = <span class="st">"Alice"</span>
+age   = <span class="nm">25</span>
+pi    = <span class="nm">3.14159</span>
+flag  = <span class="kw">True</span>
+empty = <span class="kw">None</span>
+
+<span class="cm"># Multiple assignment</span>
+x, y, z = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>
+a = b = c = <span class="nm">0</span>
+
+<span class="cm"># Check type</span>
+<span class="fn">print</span>(<span class="fn">type</span>(name))   <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(age))    <span class="cm"># &lt;class 'int'&gt;</span></pre>
+    </div>
+  </section>
+
+  <!-- 2. Data Types -->
+  <section class="section" id="datatypes">
+    <div class="section-title">02 — Foundations</div>
+    <h2 class="section-heading">Data Types</h2>
+    <p class="prose">Python is <strong>dynamically typed</strong> — variables get their type from the assigned value. Use <code>type()</code> to inspect and casting functions to convert.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Type</th><th>Example</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>int</td><td>42, -10, 0</td><td>Whole numbers (unlimited precision)</td></tr>
+        <tr><td>float</td><td>3.14, -0.5, 1e10</td><td>64-bit floating point decimal</td></tr>
+        <tr><td>str</td><td>"hello", 'world'</td><td>Immutable Unicode text sequence</td></tr>
+        <tr><td>bool</td><td>True, False</td><td>Subclass of int — True=1, False=0</td></tr>
+        <tr><td>NoneType</td><td>None</td><td>Represents absence of a value</td></tr>
+        <tr><td>complex</td><td>3+4j</td><td>Complex numbers with real + imaginary</td></tr>
+        <tr><td>bytes</td><td>b"hello"</td><td>Immutable sequence of raw bytes</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Type Conversion</div></div>
+      <pre><span class="cm"># Explicit casting</span>
+x = <span class="fn">int</span>(<span class="st">"42"</span>)         <span class="cm"># str → int   → 42</span>
+y = <span class="fn">float</span>(<span class="nm">7</span>)          <span class="cm"># int → float → 7.0</span>
+s = <span class="fn">str</span>(<span class="nm">3.14</span>)         <span class="cm"># float → str → "3.14"</span>
+b = <span class="fn">bool</span>(<span class="nm">0</span>)           <span class="cm"># int → bool  → False</span>
+
+<span class="cm"># Falsy values → evaluate to False</span>
+<span class="cm"># 0, 0.0, "", [], {}, set(), None, False</span>
+
+<span class="cm"># Check with isinstance()</span>
+<span class="fn">isinstance</span>(<span class="nm">42</span>, <span class="fn">int</span>)      <span class="cm"># True</span>
+<span class="fn">isinstance</span>(<span class="nm">42</span>, (<span class="fn">int</span>, <span class="fn">float</span>))  <span class="cm"># True — multi-type check</span></pre>
+    </div>
+  </section>
+
+  <!-- 3. Operators -->
+  <section class="section" id="operators">
+    <div class="section-title">03 — Foundations</div>
+    <h2 class="section-heading">Operators</h2>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Arithmetic</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Op</th><th>Name</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>+</td><td>Add</td><td>3 + 2 → 5</td></tr>
+            <tr><td>-</td><td>Subtract</td><td>3 - 2 → 1</td></tr>
+            <tr><td>*</td><td>Multiply</td><td>3 * 2 → 6</td></tr>
+            <tr><td>/</td><td>Divide</td><td>7 / 2 → 3.5</td></tr>
+            <tr><td>//</td><td>Floor div</td><td>7 // 2 → 3</td></tr>
+            <tr><td>%</td><td>Modulo</td><td>7 % 2 → 1</td></tr>
+            <tr><td>**</td><td>Power</td><td>2 ** 8 → 256</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Comparison &amp; Logical</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Op</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>==  !=</td><td>Equal / Not equal</td></tr>
+            <tr><td>&lt;  &gt;  &lt;=  &gt;=</td><td>Comparisons</td></tr>
+            <tr><td>and</td><td>Logical AND</td></tr>
+            <tr><td>or</td><td>Logical OR</td></tr>
+            <tr><td>not</td><td>Logical NOT</td></tr>
+            <tr><td>is</td><td>Identity check</td></tr>
+            <tr><td>in</td><td>Membership test</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Operators in Practice</div></div>
+      <pre><span class="fn">print</span>(<span class="nm">10</span> <span class="op">//</span> <span class="nm">3</span>)     <span class="cm"># 3    — floor division</span>
+<span class="fn">print</span>(<span class="nm">10</span> <span class="op">%</span>  <span class="nm">3</span>)     <span class="cm"># 1    — remainder</span>
+<span class="fn">print</span>(<span class="nm">2</span>  <span class="op">**</span> <span class="nm">10</span>)    <span class="cm"># 1024 — exponentiation</span>
+
+<span class="cm"># Augmented assignment</span>
+x = <span class="nm">10</span>
+x <span class="op">+=</span> <span class="nm">5</span>   <span class="cm"># x = 15</span>
+x <span class="op">*=</span> <span class="nm">2</span>   <span class="cm"># x = 30</span>
+x <span class="op">//=</span> <span class="nm">4</span>  <span class="cm"># x = 7</span>
+
+<span class="cm"># Walrus operator := (Python 3.8+)</span>
+<span class="kw">if</span> (n <span class="op">:=</span> <span class="fn">len</span>(<span class="st">"hello"</span>)) <span class="op">></span> <span class="nm">3</span>:
+    <span class="fn">print</span>(<span class="st">f"Long: </span>{n}<span class="st"> chars"</span>)
+
+<span class="cm"># Identity vs equality</span>
+a = [<span class="nm">1</span>, <span class="nm">2</span>]
+b = [<span class="nm">1</span>, <span class="nm">2</span>]
+a <span class="op">==</span> b    <span class="cm"># True  — same values</span>
+a <span class="kw">is</span> b    <span class="cm"># False — different objects</span></pre>
+    </div>
+  </section>
+
+  <!-- 4. Strings -->
+  <section class="section" id="strings">
+    <div class="section-title">04 — Foundations</div>
+    <h2 class="section-heading">Strings</h2>
+    <p class="prose">Strings are <strong>immutable sequences</strong> of Unicode characters. They support indexing, slicing, and a rich set of built-in methods. Use <strong>f-strings</strong> for formatting (Python 3.6+).</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — String Basics &amp; Slicing</div></div>
+      <pre>s = <span class="st">"Hello, Python!"</span>
+
+<span class="cm"># Indexing</span>
+s[<span class="nm">0</span>]       <span class="cm"># 'H'     — first char</span>
+s[-<span class="nm">1</span>]      <span class="cm"># '!'     — last char</span>
+
+<span class="cm"># Slicing  [start : stop : step]</span>
+s[<span class="nm">0</span>:<span class="nm">5</span>]     <span class="cm"># 'Hello'</span>
+s[<span class="nm">7</span>:]      <span class="cm"># 'Python!'</span>
+s[::<span class="nm">-1</span>]    <span class="cm"># '!nohtyP ,olleH'  (reverse)</span>
+s[<span class="nm">0</span>:<span class="nm">10</span>:<span class="nm">2</span>]  <span class="cm"># 'Hlo y'</span>
+
+<span class="cm"># Multiline string</span>
+text = <span class="st">"""Line one
+Line two
+Line three"""</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — String Methods &amp; f-strings</div></div>
+      <pre><span class="cm"># Common methods</span>
+s.<span class="fn">upper</span>()               <span class="cm"># 'HELLO, PYTHON!'</span>
+s.<span class="fn">lower</span>()               <span class="cm"># 'hello, python!'</span>
+s.<span class="fn">strip</span>()               <span class="cm"># remove leading/trailing whitespace</span>
+s.<span class="fn">lstrip</span>() / s.<span class="fn">rstrip</span>() <span class="cm"># left/right only</span>
+s.<span class="fn">replace</span>(<span class="st">"Python"</span>, <span class="st">"World"</span>)
+s.<span class="fn">split</span>(<span class="st">","</span>)             <span class="cm"># ['Hello', ' Python!']</span>
+<span class="st">"-"</span>.<span class="fn">join</span>([<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>]) <span class="cm"># 'a-b-c'</span>
+s.<span class="fn">startswith</span>(<span class="st">"Hello"</span>)   <span class="cm"># True</span>
+s.<span class="fn">endswith</span>(<span class="st">"!"</span>)         <span class="cm"># True</span>
+s.<span class="fn">find</span>(<span class="st">"Python"</span>)        <span class="cm"># 7  (index, -1 if not found)</span>
+s.<span class="fn">count</span>(<span class="st">"l"</span>)            <span class="cm"># 3</span>
+s.<span class="fn">isdigit</span>() / s.<span class="fn">isalpha</span>() / s.<span class="fn">isalnum</span>()
+
+<span class="cm"># f-strings (preferred formatting)</span>
+name, age = <span class="st">"Alice"</span>, <span class="nm">30</span>
+<span class="fn">print</span>(<span class="st">f"</span>{name}<span class="st"> is </span>{age}<span class="st"> years old"</span>)
+<span class="fn">print</span>(<span class="st">f"Pi ≈ </span>{<span class="nm">3.14159</span>:<span class="nm">.2</span>f}<span class="st">"</span>)           <span class="cm"># Pi ≈ 3.14</span>
+<span class="fn">print</span>(<span class="st">f"</span>{<span class="nm">1000000</span>:,}<span class="st">"</span>)                 <span class="cm"># 1,000,000</span>
+<span class="fn">print</span>(<span class="st">f"</span>{name!r}<span class="st">"</span>)                    <span class="cm"># 'Alice' (repr)</span></pre>
+    </div>
+
+    <div class="info-box tip"><strong>💡 Tip</strong>Prefer f-strings over <code>%</code> formatting or <code>.format()</code>. They are faster, more readable, and support arbitrary expressions inside <code>{}</code>.</div>
+  </section>
+
+  <!-- 5. Conditionals -->
+  <section class="section" id="conditionals">
+    <div class="section-title">05 — Control Flow</div>
+    <h2 class="section-heading">Conditionals</h2>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — if / elif / else</div></div>
+      <pre>score = <span class="nm">85</span>
+
+<span class="kw">if</span> score <span class="op">>=</span> <span class="nm">90</span>:
+    <span class="fn">print</span>(<span class="st">"A grade"</span>)
+<span class="kw">elif</span> score <span class="op">>=</span> <span class="nm">80</span>:
+    <span class="fn">print</span>(<span class="st">"B grade"</span>)   <span class="cm"># ← this runs</span>
+<span class="kw">elif</span> score <span class="op">>=</span> <span class="nm">70</span>:
+    <span class="fn">print</span>(<span class="st">"C grade"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">"Fail"</span>)
+
+<span class="cm"># Ternary (conditional expression)</span>
+label = <span class="st">"pass"</span> <span class="kw">if</span> score <span class="op">>=</span> <span class="nm">50</span> <span class="kw">else</span> <span class="st">"fail"</span>
+
+<span class="cm"># match-case — structural pattern matching (Python 3.10+)</span>
+day = <span class="st">"Mon"</span>
+<span class="kw">match</span> day:
+    <span class="kw">case</span> <span class="st">"Sat"</span> <span class="op">|</span> <span class="st">"Sun"</span>:
+        <span class="fn">print</span>(<span class="st">"Weekend"</span>)
+    <span class="kw">case</span> <span class="st">"Mon"</span> <span class="op">|</span> <span class="st">"Fri"</span>:
+        <span class="fn">print</span>(<span class="st">"Start/End of week"</span>)
+    <span class="kw">case</span> _:
+        <span class="fn">print</span>(<span class="st">"Midweek"</span>)</pre>
+    </div>
+  </section>
+
+  <!-- 6. Loops -->
+  <section class="section" id="loops">
+    <div class="section-title">06 — Control Flow</div>
+    <h2 class="section-heading">Loops</h2>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — for &amp; while Loops</div></div>
+      <pre><span class="cm"># for loop with range()</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">5</span>):            <span class="cm"># 0,1,2,3,4</span>
+    <span class="fn">print</span>(i)
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">10</span>, <span class="nm">2</span>):   <span class="cm"># 1,3,5,7,9  (start,stop,step)</span>
+    <span class="fn">print</span>(i)
+
+<span class="cm"># while loop</span>
+count = <span class="nm">0</span>
+<span class="kw">while</span> count <span class="op"><</span> <span class="nm">5</span>:
+    <span class="fn">print</span>(count)
+    count <span class="op">+=</span> <span class="nm">1</span>
+
+<span class="cm"># Loop control</span>
+<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">10</span>):
+    <span class="kw">if</span> n <span class="op">==</span> <span class="nm">3</span>: <span class="kw">continue</span>   <span class="cm"># skip iteration</span>
+    <span class="kw">if</span> n <span class="op">==</span> <span class="nm">7</span>: <span class="kw">break</span>      <span class="cm"># exit loop</span>
+    <span class="fn">print</span>(n)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">"Loop finished"</span>)  <span class="cm"># runs if no break occurred</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — enumerate, zip, reversed, sorted</div></div>
+      <pre>fruits = [<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>]
+
+<span class="cm"># enumerate — index + value</span>
+<span class="kw">for</span> i, fruit <span class="kw">in</span> <span class="fn">enumerate</span>(fruits, start=<span class="nm">1</span>):
+    <span class="fn">print</span>(<span class="st">f"</span>{i}<span class="st">. </span>{fruit}<span class="st">"</span>)
+
+<span class="cm"># zip — iterate two sequences in parallel</span>
+names  = [<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Carol"</span>]
+scores = [<span class="nm">90</span>, <span class="nm">85</span>, <span class="nm">92</span>]
+<span class="kw">for</span> name, score <span class="kw">in</span> <span class="fn">zip</span>(names, scores):
+    <span class="fn">print</span>(<span class="st">f"</span>{name}<span class="st">: </span>{score}<span class="st">"</span>)
+
+<span class="cm"># reversed &amp; sorted</span>
+<span class="kw">for</span> x <span class="kw">in</span> <span class="fn">reversed</span>([<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]):   <span class="cm"># 3, 2, 1</span>
+    <span class="fn">print</span>(x)
+
+<span class="fn">sorted</span>([<span class="nm">3</span>,<span class="nm">1</span>,<span class="nm">4</span>], reverse=<span class="kw">True</span>)    <span class="cm"># [4, 3, 1]</span>
+<span class="fn">sorted</span>(names, key=<span class="kw">lambda</span> n: n[-<span class="nm">1</span>]) <span class="cm"># sort by last char</span></pre>
+    </div>
+  </section>
+
+  <!-- 7. Functions -->
+  <section class="section" id="functions">
+    <div class="section-title">07 — Control Flow</div>
+    <h2 class="section-heading">Functions</h2>
+    <p class="prose">Functions are defined with <code>def</code>. Python supports default arguments, <code>*args</code>, <code>**kwargs</code>, type hints, and lambda expressions.</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Defining Functions</div></div>
+      <pre><span class="cm"># Basic function with default argument</span>
+<span class="kw">def</span> <span class="fn">greet</span>(name: <span class="cl">str</span>, greeting: <span class="cl">str</span> = <span class="st">"Hello"</span>) -> <span class="cl">str</span>:
+    <span class="st">"""Return a greeting string."""</span>
+    <span class="kw">return</span> <span class="st">f"</span>{greeting}<span class="st">, </span>{name}<span class="st">!"</span>
+
+<span class="fn">greet</span>(<span class="st">"Alice"</span>)           <span class="cm"># "Hello, Alice!"</span>
+<span class="fn">greet</span>(<span class="st">"Bob"</span>, <span class="st">"Hi"</span>)      <span class="cm"># "Hi, Bob!"</span>
+<span class="fn">greet</span>(name=<span class="st">"Carol"</span>)     <span class="cm"># keyword argument</span>
+
+<span class="cm"># *args — variable positional arguments (tuple)</span>
+<span class="kw">def</span> <span class="fn">add</span>(*nums: <span class="cl">float</span>) -> <span class="cl">float</span>:
+    <span class="kw">return</span> <span class="fn">sum</span>(nums)
+
+<span class="fn">add</span>(<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>)   <span class="cm"># 10.0</span>
+
+<span class="cm"># **kwargs — variable keyword arguments (dict)</span>
+<span class="kw">def</span> <span class="fn">profile</span>(**info):
+    <span class="kw">for</span> key, val <span class="kw">in</span> info.<span class="fn">items</span>():
+        <span class="fn">print</span>(<span class="st">f"  </span>{key}<span class="st">: </span>{val}<span class="st">"</span>)
+
+<span class="fn">profile</span>(name=<span class="st">"Alice"</span>, age=<span class="nm">25</span>, city=<span class="st">"NY"</span>)</pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Lambda, map, filter</div></div>
+      <pre><span class="cm"># Lambda — anonymous single-expression function</span>
+square = <span class="kw">lambda</span> x: x <span class="op">**</span> <span class="nm">2</span>
+square(<span class="nm">5</span>)     <span class="cm"># 25</span>
+
+add = <span class="kw">lambda</span> a, b: a + b
+add(<span class="nm">3</span>, <span class="nm">4</span>)    <span class="cm"># 7</span>
+
+<span class="cm"># map — apply function to each element</span>
+nums = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>]
+squared = <span class="fn">list</span>(<span class="fn">map</span>(<span class="kw">lambda</span> x: x<span class="op">**</span><span class="nm">2</span>, nums))
+<span class="cm"># [1, 4, 9, 16]</span>
+
+<span class="cm"># filter — keep elements where function returns True</span>
+evens = <span class="fn">list</span>(<span class="fn">filter</span>(<span class="kw">lambda</span> x: x <span class="op">%</span> <span class="nm">2</span> <span class="op">==</span> <span class="nm">0</span>, nums))
+<span class="cm"># [2, 4]</span>
+
+<span class="cm"># Unpacking with *</span>
+<span class="kw">def</span> <span class="fn">coords</span>(x, y, z): <span class="kw">return</span> x, y, z
+point = (<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>)
+<span class="fn">coords</span>(<span class="op">*</span>point)    <span class="cm"># unpacks tuple as args</span></pre>
+    </div>
+  </section>
+
+  <!-- 8. Lists -->
+  <section class="section" id="lists">
+    <div class="section-title">08 — Data Structures</div>
+    <h2 class="section-heading">Lists</h2>
+    <p class="prose">Lists are <strong>ordered, mutable</strong> sequences. They allow duplicate values and can hold mixed types. Indexed from 0 (or -1 from the end).</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — List Operations</div></div>
+      <pre>nums = [<span class="nm">3</span>, <span class="nm">1</span>, <span class="nm">4</span>, <span class="nm">1</span>, <span class="nm">5</span>, <span class="nm">9</span>, <span class="nm">2</span>]
+
+<span class="cm"># Access &amp; slice</span>
+nums[<span class="nm">0</span>]          <span class="cm"># 3</span>
+nums[-<span class="nm">1</span>]         <span class="cm"># 2  (last)</span>
+nums[<span class="nm">1</span>:<span class="nm">4</span>]        <span class="cm"># [1, 4, 1]</span>
+nums[:<span class="nm">:-1</span>]       <span class="cm"># reversed copy</span>
+
+<span class="cm"># Modify</span>
+nums.<span class="fn">append</span>(<span class="nm">6</span>)          <span class="cm"># add to end</span>
+nums.<span class="fn">insert</span>(<span class="nm">0</span>, <span class="nm">99</span>)      <span class="cm"># insert at index 0</span>
+nums.<span class="fn">extend</span>([<span class="nm">7</span>, <span class="nm">8</span>])     <span class="cm"># merge another list</span>
+nums.<span class="fn">remove</span>(<span class="nm">1</span>)          <span class="cm"># remove first occurrence</span>
+nums.<span class="fn">pop</span>()              <span class="cm"># remove &amp; return last</span>
+nums.<span class="fn">pop</span>(<span class="nm">2</span>)             <span class="cm"># remove &amp; return index 2</span>
+nums[<span class="nm">0</span>] = <span class="nm">100</span>           <span class="cm"># update by index</span>
+
+<span class="cm"># Query</span>
+<span class="fn">len</span>(nums)               <span class="cm"># length</span>
+nums.<span class="fn">count</span>(<span class="nm">1</span>)           <span class="cm"># count occurrences of 1</span>
+nums.<span class="fn">index</span>(<span class="nm">5</span>)           <span class="cm"># index of first 5</span>
+<span class="nm">4</span> <span class="kw">in</span> nums               <span class="cm"># True</span>
+
+<span class="cm"># Sort</span>
+nums.<span class="fn">sort</span>()                       <span class="cm"># in-place ascending</span>
+nums.<span class="fn">sort</span>(reverse=<span class="kw">True</span>)          <span class="cm"># in-place descending</span>
+new = <span class="fn">sorted</span>(nums)               <span class="cm"># returns new sorted list</span>
+nums.<span class="fn">reverse</span>()                   <span class="cm"># reverse in-place</span>
+copy = nums.<span class="fn">copy</span>()              <span class="cm"># shallow copy</span></pre>
+    </div>
+  </section>
+
+  <!-- 9. Tuples -->
+  <section class="section" id="tuples">
+    <div class="section-title">09 — Data Structures</div>
+    <h2 class="section-heading">Tuples</h2>
+    <p class="prose">Tuples are <strong>ordered, immutable</strong> sequences. Use them for fixed data, multiple return values, and dictionary keys. Slightly more memory-efficient than lists.</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Tuples &amp; Unpacking</div></div>
+      <pre>point  = (<span class="nm">10</span>, <span class="nm">20</span>)
+colors = (<span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>)
+single = (<span class="nm">42</span>,)          <span class="cm"># trailing comma required for 1-element</span>
+
+<span class="cm"># Unpacking</span>
+x, y = point
+r, g, b = colors
+
+<span class="cm"># Extended unpacking</span>
+first, *rest = (<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>)   <span class="cm"># first=1, rest=[2,3,4]</span>
+*init, last  = (<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>)   <span class="cm"># init=[1,2,3], last=4</span>
+
+<span class="cm"># Functions returning multiple values (tuple under the hood)</span>
+<span class="kw">def</span> <span class="fn">min_max</span>(lst):
+    <span class="kw">return</span> <span class="fn">min</span>(lst), <span class="fn">max</span>(lst)
+
+lo, hi = <span class="fn">min_max</span>([<span class="nm">3</span>, <span class="nm">1</span>, <span class="nm">9</span>, <span class="nm">4</span>])
+
+<span class="cm"># Named tuples — lightweight class-like records</span>
+<span class="kw">from</span> <span class="cl">collections</span> <span class="kw">import</span> namedtuple
+<span class="cl">Point3D</span> = namedtuple(<span class="st">'Point3D'</span>, [<span class="st">'x'</span>, <span class="st">'y'</span>, <span class="st">'z'</span>])
+p = <span class="cl">Point3D</span>(<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>)
+p.x, p.y, p.z          <span class="cm"># 1, 2, 3</span></pre>
+    </div>
+  </section>
+
+  <!-- 10. Dictionaries -->
+  <section class="section" id="dicts">
+    <div class="section-title">10 — Data Structures</div>
+    <h2 class="section-heading">Dictionaries</h2>
+    <p class="prose">Dictionaries are <strong>key-value stores</strong> — ordered (since Python 3.7), mutable, and O(1) for lookups. Keys must be hashable (strings, numbers, tuples).</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Dict Operations</div></div>
+      <pre>person = {<span class="st">"name"</span>: <span class="st">"Alice"</span>, <span class="st">"age"</span>: <span class="nm">30</span>, <span class="st">"city"</span>: <span class="st">"NY"</span>}
+
+<span class="cm"># Access</span>
+person[<span class="st">"name"</span>]                  <span class="cm"># "Alice"</span>
+person.<span class="fn">get</span>(<span class="st">"salary"</span>, <span class="nm">0</span>)         <span class="cm"># 0 — safe, no KeyError</span>
+
+<span class="cm"># Modify</span>
+person[<span class="st">"age"</span>] = <span class="nm">31</span>               <span class="cm"># update</span>
+person[<span class="st">"email"</span>] = <span class="st">"a@b.com"</span>     <span class="cm"># add new key</span>
+person.<span class="fn">setdefault</span>(<span class="st">"phone"</span>, <span class="st">"N/A"</span>) <span class="cm"># add only if missing</span>
+<span class="kw">del</span> person[<span class="st">"city"</span>]               <span class="cm"># delete key</span>
+popped = person.<span class="fn">pop</span>(<span class="st">"email"</span>)    <span class="cm"># remove &amp; return</span>
+
+<span class="cm"># Iterate</span>
+person.<span class="fn">keys</span>()    <span class="cm"># dict_keys([...])</span>
+person.<span class="fn">values</span>()  <span class="cm"># dict_values([...])</span>
+person.<span class="fn">items</span>()   <span class="cm"># dict_items([(k,v),...])</span>
+
+<span class="kw">for</span> key, val <span class="kw">in</span> person.<span class="fn">items</span>():
+    <span class="fn">print</span>(<span class="st">f"</span>{key}<span class="st"> → </span>{val}<span class="st">"</span>)
+
+<span class="cm"># Merge (Python 3.9+)</span>
+d1 = {<span class="st">"a"</span>: <span class="nm">1</span>};  d2 = {<span class="st">"b"</span>: <span class="nm">2</span>}
+merged = d1 <span class="op">|</span> d2            <span class="cm"># {"a":1, "b":2}</span>
+d1 <span class="op">|=</span> d2                    <span class="cm"># update d1 in-place</span>
+
+<span class="cm"># defaultdict — auto-creates missing keys</span>
+<span class="kw">from</span> <span class="cl">collections</span> <span class="kw">import</span> defaultdict
+freq = defaultdict(<span class="fn">int</span>)
+<span class="kw">for</span> ch <span class="kw">in</span> <span class="st">"banana"</span>:
+    freq[ch] <span class="op">+=</span> <span class="nm">1</span>            <span class="cm"># {'b':1,'a':3,'n':2}</span></pre>
+    </div>
+  </section>
+
+  <!-- 11. Sets -->
+  <section class="section" id="sets">
+    <div class="section-title">11 — Data Structures</div>
+    <h2 class="section-heading">Sets</h2>
+    <p class="prose">Sets are <strong>unordered collections of unique, hashable elements</strong>. Ideal for deduplication and fast O(1) membership testing.</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Set Operations</div></div>
+      <pre>a = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>}
+b = {<span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>, <span class="nm">6</span>}
+
+<span class="cm"># Set operations</span>
+a <span class="op">|</span> b     <span class="cm"># union          {1,2,3,4,5,6}</span>
+a <span class="op">&amp;</span> b     <span class="cm"># intersection   {3,4}</span>
+a <span class="op">-</span> b     <span class="cm"># difference     {1,2}</span>
+a <span class="op">^</span> b     <span class="cm"># symmetric diff {1,2,5,6}</span>
+a.<span class="fn">issubset</span>(b)    <span class="cm"># False</span>
+a.<span class="fn">issuperset</span>(b)  <span class="cm"># False</span>
+a.<span class="fn">isdisjoint</span>(b)  <span class="cm"># False (they share 3,4)</span>
+
+<span class="cm"># Modify</span>
+a.<span class="fn">add</span>(<span class="nm">7</span>)          <span class="cm"># add element</span>
+a.<span class="fn">discard</span>(<span class="nm">99</span>)    <span class="cm"># remove if exists (no error)</span>
+a.<span class="fn">remove</span>(<span class="nm">1</span>)      <span class="cm"># remove (raises KeyError if missing)</span>
+
+<span class="cm"># Fast membership test O(1)</span>
+<span class="nm">3</span> <span class="kw">in</span> a    <span class="cm"># True</span>
+
+<span class="cm"># Remove duplicates from a list</span>
+lst    = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">3</span>, <span class="nm">3</span>]
+unique = <span class="fn">list</span>(<span class="fn">set</span>(lst))    <span class="cm"># [1, 2, 3]</span></pre>
+    </div>
+  </section>
+
+  <!-- 12. Classes -->
+  <section class="section" id="classes">
+    <div class="section-title">12 — OOP</div>
+    <h2 class="section-heading">Classes &amp; Objects</h2>
+    <p class="prose">Python uses <strong>class-based OOP</strong>. Every class attribute is accessed through <code>self</code>. Special <em>dunder</em> methods (double underscore) define operator behaviour.</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Class Definition</div></div>
+      <pre><span class="kw">class</span> <span class="cl">Animal</span>:
+    <span class="cm"># Class variable — shared by all instances</span>
+    kingdom = <span class="st">"Animalia"</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name: <span class="cl">str</span>, sound: <span class="cl">str</span>):
+        <span class="cm"># Instance variables</span>
+        self.name  = name
+        self.sound = sound
+
+    <span class="kw">def</span> <span class="fn">speak</span>(self) -> <span class="cl">str</span>:
+        <span class="kw">return</span> <span class="st">f"</span>{self.name}<span class="st"> says </span>{self.sound}<span class="st">"</span>
+
+    <span class="kw">def</span> <span class="fn">__repr__</span>(self) -> <span class="cl">str</span>:  <span class="cm"># unambiguous representation</span>
+        <span class="kw">return</span> <span class="st">f"Animal(</span>{self.name!r}<span class="st">)"</span>
+
+    <span class="kw">def</span> <span class="fn">__str__</span>(self) -> <span class="cl">str</span>:   <span class="cm"># human-readable string</span>
+        <span class="kw">return</span> self.name
+
+    @<span class="fn">classmethod</span>
+    <span class="kw">def</span> <span class="fn">create_dog</span>(cls):         <span class="cm"># alternative constructor</span>
+        <span class="kw">return</span> cls(<span class="st">"Dog"</span>, <span class="st">"Woof"</span>)
+
+    @<span class="fn">staticmethod</span>
+    <span class="kw">def</span> <span class="fn">describe</span>():              <span class="cm"># no self/cls needed</span>
+        <span class="kw">return</span> <span class="st">"Multi-cellular organisms"</span>
+
+dog = <span class="cl">Animal</span>(<span class="st">"Dog"</span>, <span class="st">"Woof"</span>)
+<span class="fn">print</span>(dog.<span class="fn">speak</span>())    <span class="cm"># Dog says Woof</span>
+<span class="fn">print</span>(dog)            <span class="cm"># Dog  (uses __str__)</span>
+<span class="fn">print</span>(<span class="fn">repr</span>(dog))      <span class="cm"># Animal('Dog')</span></pre>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dunder Method</th><th>Called When</th></tr></thead>
+      <tbody>
+        <tr><td>__init__</td><td>Object is created</td></tr>
+        <tr><td>__str__</td><td>str(obj) or print(obj)</td></tr>
+        <tr><td>__repr__</td><td>repr(obj) or in REPL</td></tr>
+        <tr><td>__len__</td><td>len(obj)</td></tr>
+        <tr><td>__eq__</td><td>obj == other</td></tr>
+        <tr><td>__lt__ / __gt__</td><td>obj &lt; / &gt; other</td></tr>
+        <tr><td>__add__</td><td>obj + other</td></tr>
+        <tr><td>__contains__</td><td>item in obj</td></tr>
+        <tr><td>__iter__ / __next__</td><td>for x in obj</td></tr>
+        <tr><td>__enter__ / __exit__</td><td>with obj as ...</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 13. Inheritance -->
+  <section class="section" id="inheritance">
+    <div class="section-title">13 — OOP</div>
+    <h2 class="section-heading">Inheritance</h2>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Inheritance &amp; super()</div></div>
+      <pre><span class="kw">class</span> <span class="cl">Dog</span>(<span class="cl">Animal</span>):              <span class="cm"># inherits from Animal</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, breed):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(name, <span class="st">"Woof"</span>)  <span class="cm"># call parent __init__</span>
+        self.breed = breed
+
+    <span class="kw">def</span> <span class="fn">speak</span>(self):               <span class="cm"># override parent method</span>
+        <span class="kw">return</span> <span class="st">f"</span>{self.name}<span class="st"> barks!"</span>
+
+    <span class="kw">def</span> <span class="fn">fetch</span>(self, item):         <span class="cm"># new method</span>
+        <span class="kw">return</span> <span class="st">f"</span>{self.name}<span class="st"> fetches </span>{item}<span class="st">"</span>
+
+rex = <span class="cl">Dog</span>(<span class="st">"Rex"</span>, <span class="st">"Labrador"</span>)
+<span class="fn">print</span>(<span class="fn">isinstance</span>(rex, <span class="cl">Dog</span>))      <span class="cm"># True</span>
+<span class="fn">print</span>(<span class="fn">isinstance</span>(rex, <span class="cl">Animal</span>))   <span class="cm"># True</span>
+<span class="fn">print</span>(<span class="fn">issubclass</span>(<span class="cl">Dog</span>, <span class="cl">Animal</span>))   <span class="cm"># True</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Abstract Classes &amp; Dataclasses</div></div>
+      <pre><span class="cm"># Abstract base class — forces subclasses to implement methods</span>
+<span class="kw">from</span> <span class="cl">abc</span> <span class="kw">import</span> ABC, abstractmethod
+
+<span class="kw">class</span> <span class="cl">Shape</span>(<span class="cl">ABC</span>):
+    @abstractmethod
+    <span class="kw">def</span> <span class="fn">area</span>(self) -> <span class="cl">float</span>: ...
+
+    @abstractmethod
+    <span class="kw">def</span> <span class="fn">perimeter</span>(self) -> <span class="cl">float</span>: ...
+
+<span class="kw">class</span> <span class="cl">Circle</span>(<span class="cl">Shape</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, r: <span class="cl">float</span>): self.r = r
+    <span class="kw">def</span> <span class="fn">area</span>(self):      <span class="kw">return</span> <span class="nm">3.14159</span> <span class="op">*</span> self.r <span class="op">**</span> <span class="nm">2</span>
+    <span class="kw">def</span> <span class="fn">perimeter</span>(self): <span class="kw">return</span> <span class="nm">2</span> <span class="op">*</span> <span class="nm">3.14159</span> <span class="op">*</span> self.r
+
+<span class="cm"># Dataclass — auto-generates __init__, __repr__, __eq__</span>
+<span class="kw">from</span> <span class="cl">dataclasses</span> <span class="kw">import</span> dataclass, field
+
+@dataclass
+<span class="kw">class</span> <span class="cl">Student</span>:
+    name:     <span class="cl">str</span>
+    grade:    <span class="cl">int</span>
+    subjects: <span class="cl">list</span> = field(default_factory=<span class="fn">list</span>)
+
+s = <span class="cl">Student</span>(<span class="st">"Alice"</span>, <span class="nm">10</span>)
+<span class="fn">print</span>(s)   <span class="cm"># Student(name='Alice', grade=10, subjects=[])</span></pre>
+    </div>
+  </section>
+
+  <!-- 14. Comprehensions -->
+  <section class="section" id="comprehensions">
+    <div class="section-title">14 — Advanced</div>
+    <h2 class="section-heading">Comprehensions</h2>
+    <p class="prose">Comprehensions offer a concise, Pythonic way to build <strong>lists, dicts, sets, and generators</strong> from iterables.</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — List, Dict, Set &amp; Generator Expressions</div></div>
+      <pre><span class="cm"># List comprehension — [expression for item in iterable if condition]</span>
+squares = [x<span class="op">**</span><span class="nm">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">10</span>)]
+evens   = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">20</span>) <span class="kw">if</span> x <span class="op">%</span> <span class="nm">2</span> <span class="op">==</span> <span class="nm">0</span>]
+upper   = [w.<span class="fn">upper</span>() <span class="kw">for</span> w <span class="kw">in</span> [<span class="st">"hi"</span>, <span class="st">"hello"</span>]]
+
+<span class="cm"># Dict comprehension</span>
+word_len = {w: <span class="fn">len</span>(w) <span class="kw">for</span> w <span class="kw">in</span> [<span class="st">"hi"</span>, <span class="st">"hello"</span>, <span class="st">"hey"</span>]}
+<span class="cm"># {"hi": 2, "hello": 5, "hey": 3}</span>
+
+inverted = {v: k <span class="kw">for</span> k, v <span class="kw">in</span> word_len.<span class="fn">items</span>()}
+
+<span class="cm"># Set comprehension</span>
+unique_lens = {<span class="fn">len</span>(w) <span class="kw">for</span> w <span class="kw">in</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"fish"</span>]}
+
+<span class="cm"># Generator expression — lazy, memory-efficient</span>
+gen = (x<span class="op">**</span><span class="nm">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1_000_000</span>))
+<span class="fn">next</span>(gen)   <span class="cm"># 0 — computes one at a time</span>
+<span class="fn">sum</span>(gen)    <span class="cm"># efficient — no full list in memory</span>
+
+<span class="cm"># Nested comprehension — flatten 2D list</span>
+matrix = [[<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>], [<span class="nm">4</span>,<span class="nm">5</span>,<span class="nm">6</span>], [<span class="nm">7</span>,<span class="nm">8</span>,<span class="nm">9</span>]]
+flat = [n <span class="kw">for</span> row <span class="kw">in</span> matrix <span class="kw">for</span> n <span class="kw">in</span> row]
+<span class="cm"># [1, 2, 3, 4, 5, 6, 7, 8, 9]</span></pre>
+    </div>
+
+    <div class="info-box tip"><strong>💡 Performance</strong>List comprehensions are ~35% faster than equivalent <code>for</code> loops. Use generator expressions when you don't need the full list in memory at once.</div>
+  </section>
+
+  <!-- 15. Exception Handling -->
+  <section class="section" id="exceptions">
+    <div class="section-title">15 — Advanced</div>
+    <h2 class="section-heading">Exception Handling</h2>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — try / except / else / finally</div></div>
+      <pre><span class="kw">try</span>:
+    result = <span class="nm">10</span> <span class="op">/</span> <span class="nm">0</span>
+<span class="kw">except</span> <span class="cl">ZeroDivisionError</span> <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="st">f"Error: </span>{e}<span class="st">"</span>)
+<span class="kw">except</span> (<span class="cl">TypeError</span>, <span class="cl">ValueError</span>) <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="st">f"Bad input: </span>{e}<span class="st">"</span>)
+<span class="kw">except</span> <span class="cl">Exception</span> <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="st">f"Unexpected: </span>{e}<span class="st">"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">"Success!"</span>)      <span class="cm"># runs ONLY if no exception</span>
+<span class="kw">finally</span>:
+    <span class="fn">print</span>(<span class="st">"Always runs"</span>)   <span class="cm"># cleanup — always executes</span>
+
+<span class="cm"># Custom exception class</span>
+<span class="kw">class</span> <span class="cl">InsufficientFundsError</span>(<span class="cl">Exception</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, amount, balance):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(<span class="st">f"Need </span>{amount}<span class="st">, only have </span>{balance}<span class="st">"</span>)
+        self.amount  = amount
+        self.balance = balance
+
+<span class="kw">raise</span> <span class="cl">InsufficientFundsError</span>(<span class="nm">100</span>, <span class="nm">50</span>)</pre>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Exception</th><th>Raised When</th></tr></thead>
+      <tbody>
+        <tr><td>ValueError</td><td>Correct type but wrong value — int("abc")</td></tr>
+        <tr><td>TypeError</td><td>Wrong type — "2" + 2</td></tr>
+        <tr><td>KeyError</td><td>Dict key not found</td></tr>
+        <tr><td>IndexError</td><td>List index out of range</td></tr>
+        <tr><td>AttributeError</td><td>Object has no such attribute</td></tr>
+        <tr><td>FileNotFoundError</td><td>File path does not exist</td></tr>
+        <tr><td>ZeroDivisionError</td><td>Division or modulo by zero</td></tr>
+        <tr><td>StopIteration</td><td>Iterator is exhausted</td></tr>
+        <tr><td>ImportError</td><td>Module cannot be imported</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="info-box warn"><strong>⚠️ Warning</strong>Never use bare <code>except:</code> — it catches everything including <code>KeyboardInterrupt</code> and <code>SystemExit</code>. Always specify the exception type.</div>
+  </section>
+
+  <!-- 16. File I/O -->
+  <section class="section" id="fileio">
+    <div class="section-title">16 — Advanced</div>
+    <h2 class="section-heading">File I/O</h2>
+    <p class="prose">Always use the <code>with</code> statement when working with files — it guarantees the file is closed even if an exception occurs.</p>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Reading &amp; Writing Files</div></div>
+      <pre><span class="cm"># Read entire file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.txt"</span>, <span class="st">"r"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
+    content = f.<span class="fn">read</span>()            <span class="cm"># full string</span>
+    lines   = f.<span class="fn">readlines</span>()      <span class="cm"># list of lines</span>
+
+<span class="cm"># Read line-by-line (memory efficient)</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.txt"</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        <span class="fn">print</span>(line.<span class="fn">strip</span>())
+
+<span class="cm"># Write (overwrites existing)</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"out.txt"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:
+    f.<span class="fn">write</span>(<span class="st">"Hello\n"</span>)
+    f.<span class="fn">writelines</span>([<span class="st">"line1\n"</span>, <span class="st">"line2\n"</span>])
+
+<span class="cm"># Append (keeps existing content)</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"log.txt"</span>, <span class="st">"a"</span>) <span class="kw">as</span> f:
+    f.<span class="fn">write</span>(<span class="st">"new log entry\n"</span>)</pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — JSON, CSV &amp; pathlib</div></div>
+      <pre><span class="kw">import</span> json, csv
+<span class="kw">from</span> <span class="cl">pathlib</span> <span class="kw">import</span> Path
+
+<span class="cm"># JSON write &amp; read</span>
+data = {<span class="st">"name"</span>: <span class="st">"Alice"</span>, <span class="st">"scores"</span>: [<span class="nm">90</span>, <span class="nm">85</span>]}
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.json"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:
+    json.<span class="fn">dump</span>(data, f, indent=<span class="nm">2</span>)
+
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.json"</span>) <span class="kw">as</span> f:
+    data = json.<span class="fn">load</span>(f)
+
+<span class="cm"># CSV write &amp; read</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.csv"</span>, <span class="st">"w"</span>, newline=<span class="st">""</span>) <span class="kw">as</span> f:
+    writer = csv.<span class="fn">DictWriter</span>(f, fieldnames=[<span class="st">"name"</span>, <span class="st">"age"</span>])
+    writer.<span class="fn">writeheader</span>()
+    writer.<span class="fn">writerow</span>({<span class="st">"name"</span>: <span class="st">"Alice"</span>, <span class="st">"age"</span>: <span class="nm">30</span>})
+
+<span class="cm"># pathlib — modern cross-platform file paths</span>
+p = <span class="cl">Path</span>(<span class="st">"."</span>) <span class="op">/</span> <span class="st">"data"</span> <span class="op">/</span> <span class="st">"file.txt"</span>
+p.<span class="fn">exists</span>()                   <span class="cm"># True/False</span>
+p.<span class="fn">read_text</span>(encoding=<span class="st">"utf-8"</span>) <span class="cm"># read as string</span>
+p.<span class="fn">write_text</span>(<span class="st">"hello"</span>)         <span class="cm"># write string</span>
+p.<span class="fn">parent</span>                      <span class="cm"># parent directory</span>
+p.<span class="fn">stem</span>                        <span class="cm"># "file" (no extension)</span>
+p.<span class="fn">suffix</span>                      <span class="cm"># ".txt"</span>
+<span class="fn">list</span>(<span class="cl">Path</span>(<span class="st">"."</span>).<span class="fn">glob</span>(<span class="st">"*.py"</span>))  <span class="cm"># find all .py files</span></pre>
+    </div>
+  </section>
+
+  <!-- 17. Modules -->
+  <section class="section" id="modules">
+    <div class="section-title">17 — Advanced</div>
+    <h2 class="section-heading">Modules &amp; Packages</h2>
+    <p class="prose">Python's standard library is vast. Always use a <strong>virtual environment</strong> per project to isolate dependencies.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Import Style</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td>import math</td><td>Access via math.sqrt()</td></tr>
+        <tr><td>from math import sqrt</td><td>Access directly as sqrt()</td></tr>
+        <tr><td>import numpy as np</td><td>Alias — shorter access np.array()</td></tr>
+        <tr><td>from os import *</td><td>Import all (avoid — pollutes namespace)</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Standard Library Cheat Sheet</div></div>
+      <pre><span class="kw">import</span> os, sys, math, re, random
+<span class="kw">from</span> <span class="cl">datetime</span>  <span class="kw">import</span> datetime, timedelta
+<span class="kw">from</span> <span class="cl">pathlib</span>   <span class="kw">import</span> Path
+<span class="kw">from</span> <span class="cl">functools</span> <span class="kw">import</span> reduce, partial, lru_cache
+<span class="kw">from</span> <span class="cl">itertools</span> <span class="kw">import</span> chain, product, combinations
+<span class="kw">from</span> <span class="cl">collections</span> <span class="kw">import</span> Counter, defaultdict, deque
+
+<span class="cm"># os — system interface</span>
+os.<span class="fn">getcwd</span>()                       <span class="cm"># current directory</span>
+os.<span class="fn">listdir</span>(<span class="st">"."</span>)                   <span class="cm"># list files</span>
+os.<span class="fn">environ</span>.<span class="fn">get</span>(<span class="st">"HOME"</span>)             <span class="cm"># env variable</span>
+os.<span class="fn">makedirs</span>(<span class="st">"dir/sub"</span>, exist_ok=<span class="kw">True</span>)
+
+<span class="cm"># datetime</span>
+now   = datetime.<span class="fn">now</span>()
+today = datetime.<span class="fn">today</span>().<span class="fn">strftime</span>(<span class="st">"%Y-%m-%d"</span>)
+delta = timedelta(days=<span class="nm">7</span>)
+next_week = now <span class="op">+</span> delta
+
+<span class="cm"># collections — useful data containers</span>
+words  = [<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"apple"</span>, <span class="st">"cherry"</span>]
+counts = <span class="cl">Counter</span>(words)            <span class="cm"># Counter({'apple':2,...})</span>
+counts.<span class="fn">most_common</span>(<span class="nm">2</span>)             <span class="cm"># top 2 most frequent</span>
+
+q = deque([<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>], maxlen=<span class="nm">5</span>)   <span class="cm"># efficient queue</span>
+q.<span class="fn">appendleft</span>(<span class="nm">0</span>); q.<span class="fn">popleft</span>()
+
+<span class="cm"># functools — higher-order functions</span>
+@<span class="fn">lru_cache</span>(maxsize=<span class="nm">128</span>)           <span class="cm"># memoize function results</span>
+<span class="kw">def</span> <span class="fn">fib</span>(n):
+    <span class="kw">return</span> n <span class="kw">if</span> n <span class="op">&lt;</span> <span class="nm">2</span> <span class="kw">else</span> <span class="fn">fib</span>(n<span class="op">-</span><span class="nm">1</span>) <span class="op">+</span> <span class="fn">fib</span>(n<span class="op">-</span><span class="nm">2</span>)</pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-lang">Python — Virtual Environments &amp; pip</div></div>
+      <pre><span class="cm"># Create &amp; activate virtual environment</span>
+python -m venv .venv
+
+source .venv/bin/activate      <span class="cm"># macOS / Linux</span>
+.venv\Scripts\activate         <span class="cm"># Windows</span>
+
+<span class="cm"># Install packages</span>
+pip install requests pandas fastapi
+
+<span class="cm"># Save dependencies</span>
+pip freeze > requirements.txt
+
+<span class="cm"># Install from requirements</span>
+pip install -r requirements.txt
+
+<span class="cm"># Deactivate environment</span>
+deactivate
+
+<span class="cm"># Quick cheat sheet — execution order of expressions</span>
+<span class="cm"># () → ** → +x -x ~x → * / // % → + - → comparisons → not → and → or</span></pre>
+    </div>
+
+    <div class="info-box note"><strong>📌 Note</strong>Use <code>if __name__ == "__main__":</code> to guard code that should only run when the file is executed directly, not when imported as a module.</div>
+  </section>
+
+</main>
+</div>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+        if (active) { active.classList.add('active'); active.scrollIntoView({block:'nearest'}); }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Sidebar search filter
+  document.getElementById('sidebarSearch').addEventListener('input', function () {
+    const q = this.value.toLowerCase();
+    navItems.forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+    document.querySelectorAll('.nav-section-label').forEach(label => {
+      let next = label.nextElementSibling;
+      let anyVisible = false;
+      while (next && !next.classList.contains('nav-section-label')) {
+        if (next.style.display !== 'none') anyVisible = true;
+        next = next.nextElementSibling;
+      }
+      label.style.display = anyVisible ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
